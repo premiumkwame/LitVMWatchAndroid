@@ -817,7 +817,7 @@ public class MainActivity extends Activity {
 
     private void showJsonReport(String title, JSONObject data) {
         ScrollView scroll = new ScrollView(this);
-        TextView report = text(data.toString(2), 11, SOFT, false);
+       TextView report = text(prettyJson(data), 11, SOFT, false);
         report.setPadding(dp(18), dp(12), dp(18), dp(12));
         scroll.addView(report);
         new android.app.AlertDialog.Builder(this).setTitle(title).setView(scroll).setPositiveButton("Close", null).show();
@@ -832,7 +832,7 @@ public class MainActivity extends Activity {
         reportBody.addView(text("This screen is not a safety verdict. An unavailable owner() call is not proof of renounced ownership; returned holder rows may be incomplete; LP lock conditions remain unverified.",
             11, MUTED, false));
         reportBody.addView(space(10));
-        reportBody.addView(text(data.toString(2), 10, SOFT, false));
+        reportBody.addView(text(prettyJson(data), 10, SOFT, false));
         scroll.addView(reportBody);
         new android.app.AlertDialog.Builder(this).setTitle(title).setView(scroll)
             .setPositiveButton("Open Base explorer", (dialog, which) -> openUrl(explorerUrl))
@@ -1043,6 +1043,15 @@ public class MainActivity extends Activity {
     private int dp(float value) {
         return (int) (value * getResources()
                 .getDisplayMetrics().density + 0.5f);
+    }
+
+    // Safely format JSON for display.
+    private String prettyJson(org.json.JSONObject data) {
+        try {
+            return data.toString(2);
+        } catch (org.json.JSONException e) {
+            return data.toString();
+        }
     }
 
 }
