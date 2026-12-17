@@ -1038,5 +1038,11 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.bottomMargin = dp(8); e.setLayoutParams(p); return e;
     }
     private TextView fieldLabel(String label) { TextView t = text(label, 9, MUTED, true); t.setPadding(0, dp(6), 0, dp(6)); return t; }
+    
+    // Convert density-independent pixels (dp) to screen pixels.
+    private int dp(float value) {
+        return (int) (value * getResources()
+                .getDisplayMetrics().density + 0.5f);
+    }
 
 }
